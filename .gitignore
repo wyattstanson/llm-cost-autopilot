@@ -19,3 +19,4 @@ data/training/*.csv
 !data/db/.gitkeep
 !data/models/.gitkeep
 !data/training/.gitkeep
+!data/db/autopilot.sqlite
