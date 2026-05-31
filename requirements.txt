@@ -1,0 +1,13 @@
+streamlit
+aiosqlite
+pyyaml
+scikit-learn
+joblib
+python-dotenv
+anthropic
+openai
+fastapi
+uvicorn
+pydantic
+httpx
+tenacity

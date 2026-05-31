@@ -7,7 +7,9 @@ Reads from AUDIT_DB_PATH env var (default: data/db/autopilot.sqlite).
 Auto-refreshes every 30 seconds when live traffic is flowing.
 """
 from __future__ import annotations
-
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import os
 from pathlib import Path
 
