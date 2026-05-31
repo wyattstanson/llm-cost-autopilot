@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.env
+*.env
+
+# Data blobs — never commit training data, models, or the live DB
+data/db/*.sqlite
+data/models/*.joblib
+data/training/*.csv
+
+# Keep the directories themselves
+!data/db/.gitkeep
+!data/models/.gitkeep
+!data/training/.gitkeep

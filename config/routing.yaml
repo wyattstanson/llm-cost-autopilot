@@ -1,0 +1,73 @@
+
+
+version: 1
+
+
+models:
+  llama-local:
+    provider: local
+    api_model_id: "llama-3.3-70b-instruct"
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    context_window: 131072
+    notes: "Self-hosted; marginal token cost ~0, latency/capacity bound."
+
+  claude-haiku:
+    provider: anthropic
+    api_model_id: "claude-haiku-4-5-20251001"
+    input_per_mtok: 1.0
+    output_per_mtok: 5.0
+    context_window: 200000
+
+  gpt-4o-mini:
+    provider: openai
+    api_model_id: "gpt-4o-mini"
+    input_per_mtok: 0.15
+    output_per_mtok: 0.60
+    context_window: 128000
+
+  claude-sonnet:
+    provider: anthropic
+    api_model_id: "claude-sonnet-4-6"
+    input_per_mtok: 3.0
+    output_per_mtok: 15.0
+    context_window: 1000000
+
+  gpt-4o:
+    provider: openai
+    api_model_id: "gpt-4o"
+    input_per_mtok: 2.50
+    output_per_mtok: 10.0
+    context_window: 128000
+
+  claude-opus:
+    provider: anthropic
+    api_model_id: "claude-opus-4-7"
+    input_per_mtok: 5.0
+    output_per_mtok: 25.0
+    context_window: 1000000
+
+
+tiers:
+  simple:    
+    primary: gpt-4o-mini
+    escalation: [claude-haiku, claude-sonnet]
+  moderate:  
+    primary: gpt-4o-mini
+    escalation: [claude-sonnet, gpt-4o]
+  complex:   
+    primary: claude-sonnet
+    escalation: [gpt-4o, claude-opus]
+
+
+baseline_model: gpt-4o
+
+
+quality_threshold: 7.0
+
+
+verifier:
+  judge_model: claude-sonnet
+  judge_max_tokens: 128
+
+  sample_rate: 0.1

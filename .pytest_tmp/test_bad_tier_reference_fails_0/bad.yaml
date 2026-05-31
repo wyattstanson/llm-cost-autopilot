@@ -1,0 +1,14 @@
+version: 1
+models:
+  m1:
+    provider: openai
+    api_model_id: x
+    input_per_mtok: 1
+    output_per_mtok: 1
+    context_window: 100
+tiers:
+  simple:
+    primary: ghost
+    escalation: []
+baseline_model: m1
+quality_threshold: 7.0
